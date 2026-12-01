@@ -1,125 +1,325 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOFT TECH FUTURISM</title>
-    <style>
-        /* Outfit is more circular, soft, and balanced for letters like J and G */
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&display=swap');
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#c6b9f1" name="theme-color"/>
+<meta content="Soft Tech Futurism — a future that grows rather than manufactures." name="description"/>
+<title>Soft Tech Futurism · A living archive</title>
+<style>
+:root{--ink:#241b62;--cream:#f9f7ff;--purple:#8d62d5;--glass:rgba(222,218,255,.33);--line:rgba(255,255,255,.8);--display: 'Trebuchet MS',Arial,sans-serif;--body:Arial,Helvetica,sans-serif; color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--body);color:var(--ink);background:#c4b9e8;font-size:14px;line-height:1.45}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #4a268e;outline-offset:3px}h1,h2,h3,p{margin:0}button{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}section[id]{scroll-margin-top:1rem}
+/* THE WORLD: actual landscape image, not a flat color. Full-page cover with a readable pearlescent veil. */
+.world{position:relative;isolation:isolate;min-height:100vh;background-image:linear-gradient(180deg,rgba(189,181,247,.15) 0%,rgba(197,190,249,.72) 25%,rgba(218,201,249,.72) 48%,rgba(179,198,244,.56) 72%,rgba(228,191,242,.44) 89%,transparent 96%),url('assets/image-0671eed4c34c.webp');background-size:100% 100%,100% 100%;background-position:center; background-repeat:no-repeat;overflow:hidden}
+.topbar{height:clamp(36px,3.8vw,52px);display:flex;align-items:center;justify-content:space-between;gap:1.4vw;padding:0 1.8%;background:linear-gradient(115deg,rgba(214,211,251,.45),rgba(186,180,239,.22),rgba(239,200,244,.20));border-bottom:1px solid rgba(255,255,255,.55);backdrop-filter:blur(9px);box-shadow:0 1px 0 rgba(255,255,255,.14) inset;position:relative;z-index:5}
+.wordmark{display:flex;align-items:center;gap:.48em;white-space:nowrap;text-transform:uppercase;font-family:var(--display);font-weight:700;letter-spacing:.13em;font-size:clamp(10px,.95vw,14px)}.shell{font-style:normal;font-size:1.2em;line-height:1;color:#f6edff;text-shadow:0 0 8px rgba(255,255,255,.7),0 0 2px #7f6ab6}.topbar nav,.footer nav{display:flex;align-items:center;gap:clamp(10px,2vw,28px);text-transform:uppercase;font-size:clamp(8px,.76vw,11px);letter-spacing:.10em}.topbar nav a{opacity:.92}.topbar nav a:hover,.footer nav a:hover{color:white;text-shadow:0 0 8px #9f78d6}.sound{display:flex;align-items:center;gap:.45rem;background:none;border:0;border-radius:999px;padding:0 0 0 6px;box-shadow:none}.pearl{width:clamp(19px,2.1vw,28px);aspect-ratio:1;border-radius:50%;display:inline-block;flex-shrink:0;background:radial-gradient(circle at 29% 24%,#fff 0%,#f6f3f0 13%,#d3dbe9 28%,#b4b2e0 42%,#dbaadf 57%,#b5edf2 69%,#fce1f4 82%,#7e8db7 100%);box-shadow:inset 0 0 7px #fff,0 0 10px #fff9;border:1px solid #fff9}.wave{color:#fff;letter-spacing:1px;font-size:clamp(7px,.62vw,10px);opacity:.88}.sound[aria-pressed=true] .pearl{box-shadow:0 0 17px #fff,inset 0 0 7px white}
+.hero{position:relative;min-height:clamp(300px,29vw,430px);display:flex;align-items:center;justify-content:flex-end;isolation:isolate;background:linear-gradient(100deg,transparent 24%,rgba(84,92,184,.14) 54%,rgba(135,118,214,.19) 72%,rgba(218,155,229,.14) 100%),url('assets/image-0671eed4c34c.webp') center 51%/cover no-repeat;border-bottom:1px solid white;overflow:hidden}.hero-portrait{position:absolute;top:0;bottom:0;width:30%;background:url("assets/image-1beaf475da24.webp") left bottom / auto 100% no-repeat;z-index:0;pointer-events:none}.hero-portrait.left{left:0}.hero-portrait.right{right:0;transform:scaleX(-1)}.hero-content{width:min(54%,680px);margin-right:2.3%;padding:clamp(6px,1vw,12px) clamp(10px,1.4vw,18px);text-align:center;color:white;text-shadow:0 1px 0 rgba(36,17,74,.85),0 3px 18px rgba(30,24,74,.48);background:none;border:0;border-radius:0;backdrop-filter:none;box-shadow:none}.orbit{position:relative;isolation:isolate;max-width:700px;margin:0 auto .4rem}.orbit:before{content:'';position:absolute;inset:10% -1%;border:1px solid rgba(255,255,255,.85);border-radius:50%;transform:rotate(-7deg);opacity:.95;z-index:-1}.spark{position:absolute;right:2%;top:-13%;font-size:1.45rem}.hero h1{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(28px,3.65vw,58px);line-height:.98;letter-spacing:.11em;transform:skewX(-7deg);text-shadow:0 0 16px rgba(217,233,255,.45),0 2px 3px rgba(35,22,73,.92)}.hero-content p{font-size:clamp(11px,1vw,15px);letter-spacing:.02em;max-width:410px;margin:0 auto 1.05em;line-height:1.45;font-weight:600;padding:.5em .95em;background:linear-gradient(135deg,rgba(74,44,115,.36),rgba(134,108,190,.18));border:1px solid rgba(255,255,255,.24);border-radius:999px;backdrop-filter:blur(8px)}.pill{display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:.62em 1.45em;color:white;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(9px,.88vw,13px);border:1px solid #fff9;border-radius:999px;background:linear-gradient(180deg,#a8a3e6a8 0%,#9373d4df 48%,#7856c8e0 74%,#b783d8dc 100%);box-shadow:inset 0 1px 5px #fff8,0 2px 9px #6853a629;transition:filter .5s,transform .5s}.pill:hover{filter:brightness(1.14);transform:translateY(-2px)}
+.content{width:94%;max-width:1600px;margin:auto}.section{margin:0 0 clamp(18px,2.1vw,32px)}.archive{padding-top:clamp(14px,1.6vw,24px)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .75rem;flex-wrap:wrap}.section-heading h2,.submission h2,.modal h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.3vw,34px);font-style:italic;font-weight:700;letter-spacing:.1em;line-height:1.1}.section-heading h2 span,.submission h2 span{color:#fff;text-shadow:0 0 10px white}.filters{display:flex;align-items:center;gap:clamp(3px,.6vw,10px)}.filters button{border:0;border-radius:999px;background:transparent;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(9px,1vw,14px);padding:.35em 1em}.filters button.active{background:#8763c7;color:#fff}.filters button:hover{background:#e9e1ff77}.filters button.active:hover{background:#8763c7}
+/* Twelve-track grid mirrors the uneven reference layout. */
+.gallery{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));gap:clamp(5px,.6vw,10px);height:clamp(290px,35vw,530px)}.tile{border:1px solid #fff9;padding:0;overflow:hidden;position:relative;isolation:isolate;border-radius:clamp(9px,1.25vw,18px);background:#a7b5e0;box-shadow:0 1px 5px #fff3;text-align:left}.tile img{transition:transform .9s ease,filter .7s;transform-origin:center center;will-change:transform}.tile:hover img,.tile:focus-visible img{transform:scale(1.06);filter:brightness(1.08)}.tile span{position:absolute;bottom:0;left:0;right:0;padding:1em;color:white;background:linear-gradient(transparent,#312f6a99);font-size:clamp(10px,1vw,15px);letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .6s;pointer-events:none}.tile:hover span,.tile:focus-visible span,.tile.tidal span{opacity:1}.tidal{grid-area:1/1/13/8}.tidal:hover img,.tidal:focus-visible img{transform:scale(1.08)!important}.nails{grid-area:1/8/6/14}.being{grid-area:6/8/13/14;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.82) 0%,rgba(215,243,255,.92) 20%,rgba(177,177,236,.9) 42%,rgba(170,146,232,.88) 100%)}.being img{object-fit:contain;padding:5% 4% 0}.sanctuary{grid-area:1/14/7/25}.beauty{grid-area:7/14/13/20}.crown{grid-area:7/20/13/25}.gallery.filtered{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));grid-template-rows:auto;grid-auto-rows:clamp(180px,24vw,360px);height:auto}.gallery.filtered .tile{grid-area:auto}.tile[hidden]{display:none}
+.glass{background:linear-gradient(125deg,rgba(245,230,255,.44),rgba(183,193,246,.28) 50%,rgba(221,194,247,.45));border:1px solid var(--line);box-shadow:inset 0 0 14px #ffffff40,0 2px 10px #6650a414;border-radius:clamp(12px,1.5vw,22px);backdrop-filter:blur(12px)}.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}.pillar{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,22px);padding:clamp(14px,1.6vw,24px);min-height:clamp(145px,13.5vw,205px)}.pillar h3{font-size:clamp(12px,1.45vw,21px);text-transform:uppercase;line-height:1.22;letter-spacing:.07em;margin:.15em 0 .8em}.pillar p,.submission p{font-size:clamp(11px,1.13vw,17px);line-height:1.5;letter-spacing:.025em}.symbol{flex-shrink:0;width:clamp(32px,6vw,90px);font-size:clamp(30px,5.5vw,82px);line-height:1;color:#f2ceff;text-shadow:0 0 4px #8b70c5,0 0 12px white}.organic{background:radial-gradient(ellipse,#e8b6fb,#a8d8f500 70%)}.large-pearl{width:clamp(36px,6.5vw,98px);margin-top:.3rem}.butterfly{filter:hue-rotate(22deg) saturate(.85)}
+.submit-panel{display:grid;grid-template-columns:42% 58%;overflow:hidden}.community-image{background:url('assets/image-f60000e47cb6.webp') center/cover no-repeat;min-height:230px;mask-image:linear-gradient(to right,#000 86%,transparent 100%)}.submission{padding:clamp(16px,2vw,30px) clamp(22px,4vw,60px) clamp(16px,2vw,30px) 2%;}.submission h2{margin-bottom:.45em}.submission>p{margin-bottom:.75em}form{display:grid;gap:.35rem}label{font-size:clamp(10px,1vw,14px);font-weight:600;letter-spacing:.02em}input,select,textarea{width:100%;border:1px solid #fff9;background:#f4eaff99;color:var(--ink);border-radius:999px;padding:.45em .9em;min-height:30px;font-size:clamp(12px,1.05vw,15px);outline:none}textarea{border-radius:12px;resize:vertical}form .pill{justify-self:start;margin-top:.35em}.form-note{font-size:11px!important;color:#40377d;line-height:1.4;margin-top:.2em}.aside{font-size:clamp(9px,.9vw,13px);letter-spacing:.08em;text-transform:uppercase}.guest-panel{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(16px,2.2vw,34px) clamp(18px,3.4vw,52px);min-height:clamp(130px,13vw,200px)}.entries{flex:1;max-height:300px;overflow:auto}.empty{font-size:clamp(12px,1.3vw,17px);font-style:italic;max-width:500px}.entry{display:flex;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #fff6}.entry:last-child{border-bottom:0}.entry .pearl{width:32px}.entry strong{font-size:13px}.entry time{font-size:10px;margin-left:.8em}.entry p{font-size:13px;overflow-wrap:anywhere}.guest-panel .pill{white-space:nowrap;text-transform:none;letter-spacing:0;font-size:clamp(12px,1.3vw,18px)}.footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:clamp(75px,8vw,120px);padding:1.5% 3%;background:linear-gradient(transparent,#33427e55);color:white;text-shadow:0 1px 4px #373f72}.footer .wordmark{font-size:clamp(11px,1.3vw,20px)}.footer nav{font-size:clamp(9px,.9vw,14px);gap:clamp(12px,2.8vw,42px)}
+.modal{width:min(90vw,620px);padding:24px;color:var(--ink);background:#e6dcffed;position:fixed;max-height:90vh;overflow:auto}.modal::backdrop{background:#30265799;backdrop-filter:blur(7px)}.modal .close{position:absolute;top:8px;right:10px;border:1px solid white;border-radius:50%;width:33px;height:33px;background:#eee5ffdc;font-size:23px;z-index:1}.modal img{height:auto;max-height:55vh;object-fit:contain;border-radius:12px;margin-bottom:16px}.modal h2{padding-right:25px;margin-bottom:.75em}.modal p{margin-top:.5em}.modal form{gap:.6em}
+@media(min-width:1650px){.world{max-width:1920px;margin:auto}.hero-content{padding-right:10%}}@media(max-width:760px){.topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 4%;gap:6px}.wordmark{font-size:13px}.topbar nav{order:3;justify-content:space-between;width:100%;gap:8px;padding-top:5px}.hero{min-height:390px;align-items:flex-end;justify-content:center}.hero-portrait{width:100%;inset:0 0 0;background-position:center 20%;mask-image:linear-gradient(#000 35%,transparent 91%)}.hero-content{width:100%;margin-right:0;padding:100px 6% 24px;background:linear-gradient(transparent,rgba(95,84,167,.28));border-radius:0;border:0;backdrop-filter:none;box-shadow:none}.hero-content p{display:inline-block}.hero h1{font-size:clamp(32px,7.5vw,55px)}.hero-content p{font-size:13px}.orbit{max-width:350px}.content{width:94%}.section-heading{gap:10px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:145px;height:auto;gap:7px}.gallery .tile{grid-area:auto}.gallery .sanctuary{grid-column:1/-1}.gallery.filtered{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.gallery.filtered .sanctuary{grid-column:auto}.pillars{grid-template-columns:1fr}.pillar{min-height:0;align-items:center;padding:16px;gap:20px}.pillar h3{font-size:16px;margin:0 0 5px}.pillar p,.submission p{font-size:13px}.symbol,.large-pearl{width:56px;font-size:51px}.submit-panel{grid-template-columns:1fr}.community-image{min-height:210px;mask-image:linear-gradient(#000 90%,transparent 100%)}.submission{padding:20px}.guest-panel{flex-direction:column;align-items:stretch}.guest-panel .pill{align-self:flex-start}.footer{flex-wrap:wrap;justify-content:center;gap:14px;padding:24px 12px}.footer nav{flex-wrap:wrap;justify-content:center}.world{background-size:100% 100%,auto 100%;background-position:center,left center}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-        :root {
-            --baby-blue: #A9D8FF; 
-            --silver-dark: #9A9CA1; /* Your requested hex */
-            --outline: rgba(0, 0, 0, 0.12); 
-        }
+/* Additional views: homepage layout stays unchanged. */
+main[hidden]{display:none!important}.topbar nav{gap:clamp(8px,2.4vw,36px)}.topbar nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}.framework-link{font-size:clamp(11px,1.1vw,16px);font-weight:600;letter-spacing:.035em}.framework-link:hover{text-decoration:underline}.inner-page{min-height:calc(100vh - 150px);padding:clamp(30px,7vw,100px) 5%;}.inner-panel{max-width:1080px;margin:auto;padding:clamp(22px,5vw,70px);background:linear-gradient(120deg,#f4e6ffb8,#c8ccf4b3,#e5d0f5c2)}.inner-panel h1{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:clamp(32px,5vw,64px);letter-spacing:.09em;margin:.6em 0 .1em}.inner-kicker{font-size:clamp(13px,1.5vw,20px);letter-spacing:.08em}.framework-statements{margin:2rem 0;display:grid;gap:1rem}.framework-statements p{font-size:clamp(19px,2.5vw,34px);max-width:830px;line-height:1.35;padding:1rem 0;border-bottom:1px solid #fff9}.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}.artifact-grid figure{margin:0;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(245,235,255,.72),rgba(232,223,255,.92));border:1px solid white;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(105,81,160,.09)}.artifact-open{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;text-align:left;aspect-ratio:4/5;overflow:hidden}.artifact-grid img{height:100%;width:100%;object-fit:cover;background:#d4c9ef;transition:transform .8s ease}.artifact-grid figure:hover img{transform:scale(1.03)}.artifact-grid figcaption{padding:12px;font-size:13px}.artifact-grid figure.digital-card .artifact-open{background:radial-gradient(circle at 50% 18%,#eefbff 0%,#d6defd 32%,#c7b2ee 65%,#c4b8ef 100%)}.artifact-grid figure.digital-card img{object-fit:contain;padding:18px;background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.88) 0%,rgba(221,248,255,.92) 26%,rgba(198,189,247,.9) 62%,rgba(211,198,243,.95) 100%)}@media(max-width:480px){.artifact-grid{grid-template-columns:1fr}.topbar nav{gap:6px;font-size:10px}}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--baby-blue);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            color: var(--silver-dark);
-            font-family: 'Outfit', sans-serif;
-            text-align: center;
-        }
 
-        /* HEADER - Softened Curves, Tightened Leading */
-        .header-main {
-            font-size: clamp(3.5rem, 16vw, 11rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--silver-dark);
-            line-height: 0.75; /* Tight but breathable */
-            margin-top: 15vh;
-            margin-bottom: 30px;
-            letter-spacing: -3px;
+.tile{min-width:0;min-height:0}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile span{z-index:2}
 
-            /* Crisp 1px outline for legibility */
-            text-shadow: 
-                -1px -1px 0 var(--outline),  
-                 1px -1px 0 var(--outline),
-                -1px  1px 0 var(--outline),
-                 1px  1px 0 var(--outline),
-                 0px  4px 10px rgba(0,0,0,0.08); 
-        }
+/* Tidal Memory uses the supplied finished artwork; no added filters or cropping. */
+.tile.tidal{background:#8fb3e3;}
+.tile.tidal img,.tile.tidal:hover img,.tile.tidal:focus-visible img{object-fit:contain;object-position:center;transform:none;filter:none;}
+.tile.tidal span{pointer-events:none;}
+@media(max-width:760px){.gallery:not(.filtered) .tile.tidal{grid-row:span 2;}}
 
-        .author-tag {
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 80px;
-        }
+/* Mirrored pearl fairy hero: original transparent artwork, no retouching. */
+.hero{justify-content:center;align-items:center;min-height:clamp(320px,31vw,470px);background-position:center 51%;}
+.hero-content{position:relative;z-index:1;width:46%;max-width:660px;margin:0;padding:20px 0;background:none;border:0;box-shadow:none;backdrop-filter:none;}
+.hero h1{font-size:clamp(30px,4.15vw,65px);letter-spacing:.10em;line-height:1.03;text-shadow:0 2px 4px #302659,0 0 20px #c8b8ff80;}
+.hero-content p{max-width:410px;margin:1rem auto 1.1rem;padding:0 5px;background:none;border:0;border-radius:0;backdrop-filter:none;text-shadow:0 1px 3px #281e52,0 2px 8px #302659;}
+.orbit{margin:0 auto .8rem;max-width:95%;}
+@media(max-width:760px){.hero{min-height:350px;align-items:flex-start;}.hero-portrait{top:auto;bottom:0;width:40%;height:64%;inset-inline:auto;background-position:left bottom;background-size:auto 100%;mask-image:none;}.hero-portrait.left{left:0;}.hero-portrait.right{right:0;}.hero-content{width:88%;max-width:450px;margin:0;padding:24px 0 0;}.hero h1{font-size:clamp(27px,6vw,44px);}.hero-content p{display:block;max-width:285px;font-size:13px;margin:.8rem auto;}.orbit{max-width:280px;}.hero .pill{font-size:10px;}}
 
-        /* MANIFESTO CONTENT */
-        .manifesto-body {
-            max-width: 820px;
-            padding: 0 40px 100px;
-        }
 
-        .thesis-statement {
-            font-size: 2.6rem;
-            font-weight: 800;
-            line-height: 1.0;
-            margin-bottom: 50px;
-            text-transform: uppercase;
-        }
+/* Larger mirrored fairy portraits; original artwork remains unchanged. */
+.hero-portrait{width:35%;background-size:auto 170%;background-position:left 48%;}
+@media(min-width:761px) and (max-width:1050px){.hero-portrait{width:32%;background-size:auto 143%;}}
+@media(max-width:760px){.hero-portrait{width:47%;height:63%;background-size:auto 148%;background-position:left 48%;}.hero-content{z-index:2;}}
 
-        .content-para {
-            font-size: 1.3rem;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 25px;
-            text-align: justify;
-        }
 
-        footer {
-            margin-top: auto;
-            padding: 40px;
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
+/* Framework: dedicated editorial manifesto based on the supplied reference. */
+.framework-page{background:#a9d8ff;color:#9a9ca1;min-height:calc(100vh - 44px);font-family:"Montserrat","Inter",Arial,sans-serif;}
+.framework-page .manifesto{width:min(100%, 870px);min-height:max(820px,calc(100vh - 44px));margin:auto;padding:clamp(55px,9vw,85px) 20px 12px;display:flex;flex-direction:column;align-items:center;}
+.manifesto-heading{text-align:center;width:100%;}
+.manifesto-heading h1{font-family:"Montserrat","Inter Display","Arial Black",Arial,sans-serif;font-weight:900;font-style:normal;font-size:clamp(44px,13.1vw,115px);line-height:.77;letter-spacing:-.047em;text-shadow:0 3px 5px #617b982e;margin:0;}
+.manifesto-byline{font-size:11px;font-weight:800;letter-spacing:.32em;margin-top:24px;}
+.manifesto-body{width:min(100%,546px);margin-top:51px;}
+.manifesto-body h2{font-size:clamp(22px,3.15vw,27px);font-weight:850;letter-spacing:-.025em;line-height:1.06;text-align:center;margin:0 auto 32px;max-width:530px;}
+.manifesto-body p{font-size:15px;line-height:1.65;font-weight:400;color:#4d5e70;margin:0 0 17px;text-align:left;}
+.manifesto-credit{margin-top:auto;padding-top:74px;text-align:center;font-size:8px;line-height:1.4;font-weight:800;letter-spacing:.32em;}
+body.framework-active .world{background:#a9d8ff;}
+body.framework-active .world > .footer{display:none;}
+body.framework-active .topbar{background:#a9d8ff;border-bottom:1px solid #9a9ca140;box-shadow:none;backdrop-filter:none;}
+@media(max-width:600px){.framework-page .manifesto{min-height:calc(100svh - 56px);padding:56px 24px 20px;}.manifesto-heading h1{font-size:clamp(36px,12.4vw,74px);line-height:.84;}.manifesto-byline{font-size:10px;margin-top:19px;}.manifesto-body{margin-top:40px;}.manifesto-body h2{margin-bottom:26px;}.manifesto-body p{font-size:15px;line-height:1.65;text-align:left;}.manifesto-credit{padding-top:42px;font-size:8px;letter-spacing:.22em;}}
 
-        @media (max-width: 768px) {
-            .header-main { font-size: 4.5rem; letter-spacing: -1px; }
-            .thesis-statement { font-size: 1.8rem; }
-        }
-    </style>
+/* V12: editorial invitation and readable philosophy cards. */
+.invitation{display:flex;flex-direction:column;justify-content:center;padding-top:clamp(24px,3vw,46px);padding-bottom:clamp(24px,3vw,46px)}
+.invitation .invitation-kicker{font-size:clamp(10px,.9vw,13px);text-transform:uppercase;letter-spacing:.16em;font-weight:600;margin-bottom:.9em}
+.invitation .invitation-question{font-size:clamp(17px,1.65vw,24px);font-weight:600;line-height:1.3;margin-bottom:.7em}
+.invitation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:.65rem 0 .75rem}
+.invitation-link{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.invitation .form-note{margin-bottom:0}
+.pillar p{letter-spacing:.005em;line-height:1.55}
+.pillar h3{overflow-wrap:normal}
+#contribution-dialog>p{margin-bottom:1rem}
+@media(max-width:760px){.invitation{padding:22px}.invitation .invitation-question{font-size:19px}}
+
+.pillar-icon{flex-shrink:0;width:clamp(48px,7vw,104px);height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(255,255,255,.28))}
+.community-image{background-image:linear-gradient(180deg,rgba(208,233,255,.08),rgba(255,214,244,.10)),url('assets/image-30191c1a4a71.webp') !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;}
+@media(max-width:760px){.community-image{min-height:360px;background-position:center top !important;}}
+
+
+
+
+
+
+.philosophy .pillars{margin-top:clamp(4px,.5vw,10px)}
+.philosophy .pillar{position:relative;overflow:hidden}
+.philosophy .pillar h3,.philosophy .pillar p{position:relative;z-index:1}
+
+
+.community-image{background-image:linear-gradient(180deg,rgba(208,233,255,.08),rgba(255,214,244,.06)),url('assets/image-5a234e35fd98.webp') !important;background-size:cover !important;background-position:center 38% !important;background-repeat:no-repeat !important;min-height:100%;}
+.submit-panel{align-items:stretch}
+@media(max-width:760px){.community-image{min-height:360px;background-position:center 22% !important;}}
+
+
+.philosophy-icon{flex:0 0 auto;width:clamp(36px,6.5vw,98px);height:auto;margin-top:.3rem;filter:drop-shadow(0 3px 8px #fff7)}.philosophy .pillar>div{min-width:0}.philosophy .pillars{margin-top:0}.audio-status{font-size:12px;color:#fff;background:#493e78;padding:6px 10px;border-radius:8px;position:fixed;bottom:12px;right:12px;z-index:1000;max-width:290px}.audio-status[hidden]{display:none}.archive-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5}.archive-consent input{width:auto;min-height:0;margin-top:3px} 
+.community-archive{border-top:1px solid #fff9;padding-top:24px;margin:26px 0}.artist-only{display:none}.community-archive h2{font-size:clamp(22px,3vw,34px);letter-spacing:.06em;text-transform:uppercase}.community-archive .inner-kicker{margin-top:8px}.community-note{font-size:14px;line-height:1.5;margin:12px 0 24px}.community-card{min-width:0;background:#f3e8ff90;border:1px solid white;border-radius:14px;overflow:hidden}.community-card img{width:100%;height:auto;max-height:480px;object-fit:contain;display:block}.community-copy{padding:18px;overflow-wrap:anywhere}.community-copy h3{font-size:20px;margin:0 0 6px}.community-credit{font-size:13px;margin-bottom:12px}.community-description{white-space:pre-wrap;line-height:1.55;font-size:15px}.community-copy a{display:inline-block;margin-top:10px;text-decoration:underline}
+
+.artifact-open{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;text-align:left}.artifact-open:focus-visible{outline:3px solid #6652a7;outline-offset:4px}.artifact-open img{display:block;width:100%;}.community-card img{cursor:zoom-in}
+
+/* Meet the Artist — isolated to the Artifacts page. */
+.artist-intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,3.4vw,48px);align-items:start;margin:1.9rem 0 2.8rem;padding-bottom:2.5rem;border-bottom:1px solid #ffffffb0;}body.artist-active .inner-panel{max-width:980px;background:linear-gradient(140deg,rgba(255,250,255,.92) 0%,rgba(238,232,255,.86) 18%,rgba(211,230,255,.73) 40%,rgba(247,223,246,.82) 62%,rgba(226,243,255,.8) 82%,rgba(255,248,255,.9) 100%);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 14px 40px rgba(110,89,171,.18);backdrop-filter:blur(14px)}body.artist-active .artist-intro{border-bottom:0;padding-bottom:0;margin-bottom:0}body.artist-active .artist-statement{padding:clamp(18px,2vw,26px);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.48),rgba(248,235,255,.44),rgba(215,236,255,.36));box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),0 8px 20px rgba(156,131,210,.13)}body.artist-active .artist-portrait{padding:18px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(245,230,255,.3),rgba(209,235,255,.38));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 12px 24px rgba(156,131,210,.15)}body.artist-active .artist-portrait img{border-radius:22px}body.artist-active .artist-portrait figcaption{padding-bottom:0}
+.artist-portrait{margin:0;min-width:0;}
+.artist-portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:16px;border:1px solid #fff9;box-shadow:0 8px 26px #615a9c25;}
+.artist-portrait figcaption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;}
+.artist-statement .artist-kicker{font-size:12px;letter-spacing:.19em;font-weight:600;text-transform:uppercase;margin:0 0 .7rem;}
+.artist-statement h2{font-family:var(--display);font-size:clamp(32px,4.1vw,58px);line-height:1.02;letter-spacing:.04em;text-transform:uppercase;margin:0 0 .4rem;font-style:italic;}
+.artist-statement .artist-role{font-size:14px;font-weight:600;line-height:1.5;margin:0 0 1.4rem;}
+.artist-statement p{font-size:15px;line-height:1.65;margin:0 0 1em;letter-spacing:0;font-weight:400;}
+.artist-statement .artist-closing{font-weight:600;margin-bottom:0;padding-left:14px;border-left:2px solid #9779c2;}
+@media(max-width:760px){.artist-intro{grid-template-columns:1fr;gap:22px;margin-top:1.2rem;}.artist-portrait{max-width:420px;margin:auto;width:100%;}.artist-statement p{font-size:15px;}.artist-statement h2{font-size:40px;}}
+
+/* V20: local hero lettering and sharper gallery crop. */
+.hero h1{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-weight:900;font-style:normal;transform:none;letter-spacing:.018em;line-height:.99;font-size:clamp(32px,4.7vw,68px);-webkit-text-stroke:.6px currentColor;text-shadow:0 2px 4px #302659,0 0 18px #d5c5ffb0;}
+.hero-content p{margin:1rem auto 0;}
+.orbit:before{border-radius:44% 56% 48% 52% / 52% 42% 58% 48%;}
+.sanctuary img{object-position:center 55%;}
+#original-artifacts{scroll-margin-top:24px;}
+@media(max-width:760px){.hero h1{font-size:clamp(30px,7vw,48px);}.hero-content p{margin:.8rem auto 0;}}
+
+
+/* V22: final fixes, deliberately scoped to the existing components. */
+#artist-intro[hidden],#artifacts-section[hidden]{display:none!important}
+.tile.tidal img,.tile.tidal:hover img,.tile.tidal:focus-visible img{object-fit:cover;object-position:center;}
+.tile.tidal img{transform:none;filter:none}
+.tile.tidal:hover img,.tile.tidal:focus-visible img{transform:scale(1.06)!important;filter:brightness(1.08)}
+.gallery .being img{object-fit:cover;padding:0}
+#artifacts-section .artifact-grid figure .artifact-open{aspect-ratio:4/5;overflow:hidden;min-height:0}
+#artifacts-section .artifact-grid figure img{width:100%;height:100%;object-fit:cover;padding:0;max-height:none;display:block}
+#artifacts-section .artifact-grid figure.digital-card img{object-fit:cover;padding:0}
+#artifacts-section .artifact-grid figure.digital-card .artifact-open{aspect-ratio:3/4}
+#artifacts-section .artifact-grid{align-items:start}
+.sound{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 7px;min-height:34px;color:#30205e;border:1px solid #fff9;background:linear-gradient(135deg,#f8edffb0,#d4c8f0a0);box-shadow:0 2px 8px #5d459519;white-space:nowrap;}
+.sound .pearl{width:21px;height:21px}
+.music-wave{flex:none;width:25px;height:20px;display:block;color:#5e438c}
+.music-label{font-size:11px;line-height:1.2;letter-spacing:.02em;font-weight:700}
+.sound:hover{background:#f4eaffc9}.sound[aria-pressed=true] .music-wave{color:#6946b9;filter:drop-shadow(0 0 3px #fff)}
+@media(max-width:760px){.sound{padding:4px 8px;gap:5px}.music-label{font-size:10px}.sound .pearl{width:17px;height:17px}.music-wave{width:22px;height:18px}}
+@media(max-width:360px){.topbar .wordmark{font-size:10px;letter-spacing:.05em}.sound{gap:4px}.sound .pearl{width:15px;height:15px}}
+
+
+/* V23: a full-page mother-of-pearl artist sanctuary. Other views unchanged. */
+body.artist-active{background:#fdfcff; color:#30264c;}
+body.artist-active .world{max-width:none; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; background:radial-gradient(ellipse at 8% 8%,#e7f2fa 0%,transparent 42%),radial-gradient(ellipse at 91% 20%,#f6e5f2 0%,transparent 44%),radial-gradient(ellipse at 25% 100%,#e9e3f7 0%,transparent 45%),radial-gradient(ellipse at 92% 95%,#e6f4ed 0%,transparent 40%),linear-gradient(124deg,#fff 9%,#fdfbff 35%,#fff 52%,#f8fcff 80%,#fff);}
+body.artist-active .topbar{flex-shrink:0;background:#ffffff65;border-bottom:1px solid #d9d1e840;box-shadow:none;color:#30264c;}
+body.artist-active #artifacts-view{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vh,40px) 5%;}
+body.artist-active .inner-panel{width:100%;max-width:1320px;padding:0;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;}
+body.artist-active .inner-panel > .framework-link{display:none;}
+body.artist-active .artist-intro{grid-template-columns:minmax(0,.76fr) minmax(0,1.5fr);gap:clamp(28px,5vw,85px);align-items:center;margin:0;padding:0;border:0;}
+body.artist-active .artist-portrait{width:100%;max-width:380px;justify-self:center;padding:0;background:none;border-radius:0;box-shadow:none;}
+body.artist-active .artist-portrait img{width:100%;height:auto;aspect-ratio:auto;max-height:calc(100vh - 180px);object-fit:contain;border:2px solid #fff;border-radius:24px;box-shadow:0 0 0 1px #ddd5e5,0 12px 42px #9282b525,0 0 48px #fff;}
+body.artist-active .artist-portrait figcaption{margin:10px 0 0;text-align:center;color:#5e5275;font-size:10px;letter-spacing:.12em;}
+body.artist-active .artist-statement{padding:0;background:none;border:0;box-shadow:none;border-radius:0;max-width:820px;}
+body.artist-active .artist-statement .artist-kicker{font-size:11px;letter-spacing:.21em;color:#675579;margin:0 0 8px;}
+body.artist-active .artist-statement h2{font-size:clamp(38px,4.4vw,65px);line-height:1.04;margin:0 0 8px;color:#3a3055;}
+body.artist-active .artist-statement .artist-role{font-size:14px;line-height:1.4;margin:0 0 16px;color:#514363;}
+body.artist-active .artist-statement p{font-size:clamp(14px,1.08vw,16px);line-height:1.5;margin:0 0 .72em;font-weight:400;}
+body.artist-active .artist-statement .artist-closing{font-weight:600;border-left:2px solid #b8a5d6;padding-left:12px;margin:0 0 15px;}
+body.artist-active .artist-website{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid #c5b9db;border-radius:999px;background:linear-gradient(120deg,#fff,#f2eafa,#e9f4f9);color:#443064;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 3px 12px #9e8ab51c;}
+body.artist-active .artist-website:hover{text-decoration:underline;}
+body.artist-active .footer{flex-shrink:0;min-height:54px;padding:12px 3%;background:#ffffff4d;border-top:1px solid #d9d1e850;color:#514363;text-shadow:none;}
+body.artist-active .footer .wordmark{font-size:12px;}
+body.artist-active .footer nav{font-size:11px;}
+body.artist-active .footer nav a:hover,body.artist-active .topbar nav a:hover{color:#754d9f;text-shadow:none;}
+@media(min-width:761px) and (max-height:760px){body.artist-active #artifacts-view{padding:16px 4%;}body.artist-active .artist-intro{gap:36px;grid-template-columns:minmax(0,.65fr) minmax(0,1.5fr);}body.artist-active .artist-statement h2{font-size:44px;}body.artist-active .artist-statement .artist-role{margin-bottom:11px;}body.artist-active .artist-statement p{font-size:14px;line-height:1.45;margin-bottom:.6em;}body.artist-active .artist-statement .artist-closing{margin-bottom:10px;}body.artist-active .artist-portrait{max-width:325px;} }
+@media(max-width:760px){body.artist-active #artifacts-view{padding:28px 6% 36px;}body.artist-active .artist-intro{grid-template-columns:1fr;gap:26px;}body.artist-active .artist-portrait{max-width:310px;}body.artist-active .artist-portrait img{max-height:none;}body.artist-active .artist-statement h2{font-size:44px;}body.artist-active .artist-statement p{font-size:15px;line-height:1.6;}body.artist-active .artist-statement .artist-role{font-size:14px;}body.artist-active .footer{padding:20px 12px;} }
+
+</style>
 </head>
 <body>
+<div class="world">
+<header class="topbar" id="top">
+<a class="wordmark" href="#home"><span aria-hidden="true" class="shell">✺</span> SOFT TECH FUTURISM</a>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#framework">Framework</a><a href="#artist">Artist</a><a href="#artifacts">Artifacts</a><a href="#submit">Participate</a></nav>
+<button aria-label="Play music" aria-pressed="false" class="sound" id="sound" type="button" title="Play or pause the coastal soundtrack"><span aria-hidden="true" class="pearl"></span><svg class="music-wave" aria-hidden="true" width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9v4M6 5v12M10 8v6M14 2v18M18 6v10M22 4v14M26 9v4"/></svg><span class="music-label">Play music</span></button>
+</header>
+<main id="home-view">
+<section aria-labelledby="hero-title" class="hero">
+<div aria-hidden="true" class="hero-portrait left"></div>
+<div aria-hidden="true" class="hero-portrait right"></div>
+<div class="hero-content"><div class="orbit"><span aria-hidden="true" class="spark">✧</span><h1 id="hero-title">SOFT TECH<br/>FUTURISM</h1></div>
+<p>What if the future didn’t harden us? Structural softness over cold optimization.</p>
+</div>
+</section>
+<div class="content">
+<section class="section archive" id="moodboard">
+<div class="section-heading"><h2><span aria-hidden="true">✦</span> The Visual Archive</h2></div>
+<div class="gallery" id="gallery">
+<button class="tile tidal" data-category="people" data-lore="A body in conversation with the sea." data-title="Tidal Memory 01"><img alt="Full-body coastal fashion artwork surrounded by iridescent chrome and bubbles" src="assets/image-2ab9494be5a1.webp"/><span>Tidal Memory 01 ✧</span></button>
+<button class="tile nails" data-category="rituals" data-lore="Small artifacts of self-expression." data-title="Pearl Ritual"><img alt="Pearlescent lavender and pink nail art" src="assets/image-377a984cb91c.webp"/><span>Pearl Ritual</span></button>
+<button class="tile being" data-category="forms people" data-lore="An extraterrestrial identity taking shape." data-title="Digital Being 04"><img alt="Colorful digital alien artwork with beads and wireframe" src="assets/image-5a5833482b1b.webp"/><span>Digital Being 04</span></button>
+<button class="tile sanctuary" data-category="spaces" data-lore="Architecture that belongs to its ecosystem." data-title="Sanctuary Architecture"><img alt="Biomorphic sanctuary architecture on a tropical shoreline" src="assets/sanctuary-original-refined.webp"/><span>Sanctuary Architecture</span></button>
+<button class="tile beauty" data-category="people rituals" data-lore="Beauty as a language of possibility." data-title="Celestial Adornment"><img alt="Iridescent silver-blue eye makeup with pearl and star adornments" src="assets/image-a1767a7db533.webp"/><span>Celestial Adornment</span></button>
+<button class="tile crown" data-category="people rituals" data-lore="Hair as an evolving constellation." data-title="Biomorphic Crown"><img alt="Braids decorated with blue, violet and pearl beads" src="assets/image-456c74d0d4c4.webp"/><span>Biomorphic Crown</span></button>
+</div>
+</section>
+<section class="section philosophy" id="philosophy">
+<div class="section-heading"><h2>THE PHILOSOPHY</h2><a class="framework-link" href="#framework">Read the framework →</a></div>
+<div class="pillars">
+<article class="glass pillar"><span aria-hidden="true" class="pearl large-pearl"></span><div><h3>Nature + Technology</h3><p>Nature and technology can coexist to create a better, stronger world. Soft Tech Futurism imagines systems where environment, invention and life force support one another instead of competing for control.</p></div></article>
+<article class="glass pillar"><svg aria-hidden="true" class="philosophy-icon" viewbox="0 0 80 80"><defs><lineargradient id="stf-soft" x2="1" y2="1"><stop stop-color="#fff7ff"></stop><stop offset=".55" stop-color="#e7b6ee"></stop><stop offset="1" stop-color="#9bbfe7"></stop></lineargradient></defs><path d="M40 5C50 13 61 16 70 18V39C70 56 58 67 40 75C22 67 10 56 10 39V18C19 16 30 13 40 5Z" fill="url(#stf-soft)" stroke="#fff" stroke-width="2"></path><path d="M40 53S22 42 22 32C22 21 35 20 40 30C45 20 58 21 58 32C58 42 40 53 40 53Z" fill="#fff4ff" stroke="#9d78b6" stroke-width="1.5"></path></svg><div><h3>Structural Softness</h3><p>Softness and kindness are not decorative weaknesses. Regulation, care and protection are technologies of survival. They are the structures that keep people safe enough to grow, create and recover.</p></div></article>
+<article class="glass pillar"><svg aria-hidden="true" class="philosophy-icon" viewbox="0 0 80 80"><defs><lineargradient id="stf-ident" x2="1" y2="1"><stop stop-color="#d9f8ff"></stop><stop offset="1" stop-color="#ad91e4"></stop></lineargradient></defs><circle cx="40" cy="40" fill="url(#stf-ident)" r="35" stroke="white" stroke-width="2"></circle><ellipse cx="40" cy="40" fill="none" rx="28" ry="13" stroke="#fff" stroke-width="1.8" transform="rotate(48 40 40)"></ellipse><ellipse cx="40" cy="40" fill="none" rx="28" ry="13" stroke="#fff" stroke-width="1.8" transform="rotate(-48 40 40)"></ellipse><circle cx="40" cy="40" fill="#fff4e5" r="8"></circle><circle cx="20" cy="20" fill="#cd97dc" r="6" stroke="white"></circle><circle cx="60" cy="20" fill="#78d8c9" r="5" stroke="white"></circle><circle cx="59" cy="61" fill="#f6bdd7" r="6" stroke="white"></circle><circle cx="21" cy="61" fill="#a69af6" r="5" stroke="white"></circle></svg><div><h3>Expansive Identity</h3><p>Neurodivergent people, disabled people, marginalized communities and other underrepresented voices belong in the future. Different points of view, bodies, identities and forms of expression are valid and necessary.</p></div></article>
+</div>
+</section>
+<section class="section glass submit-panel" id="submit">
+<div aria-label="Soft Tech Futurism artwork featuring a fairy figure in a surreal flower field with a giant eye and biomorphic landscape" class="community-image" role="img"></div>
+<div class="submission invitation"><p class="invitation-kicker">An open invitation to imagine differently</p><h2>Shape the Future <span aria-hidden="true">✧</span></h2><p class="invitation-question">What would you create if the future didn't harden us?</p><p>Soft Tech Futurism is a living framework. Artists, designers, technologists and curious minds are invited to contribute original expressions shaped by nature and technology, structural softness and expansive identity.</p><p>Share your original artwork, writing, or ideas. Every contribution is reviewed before it can be selected for publication in the archive.</p><div class="invitation-actions"><a class="pill" href="https://tally.so/r/J1Al7z" id="open-contribution" rel="noopener noreferrer" target="_blank">Contribute to the archive →</a><a class="invitation-link" href="#framework">Read the framework ↗</a></div><p class="form-note">Submissions are reviewed before publication. Not all contributions will be selected.</p></div>
+</section>
+</div>
+</main>
+<main class="framework-page" hidden="" id="framework-view">
+<article aria-labelledby="manifesto-title" class="manifesto">
+<header class="manifesto-heading">
+<h1 id="manifesto-title">SOFT TECH<br/>FUTURISM</h1>
+<p class="manifesto-byline">AVA JEIDA // 2026</p>
+</header>
+<section aria-labelledby="manifesto-question" class="manifesto-body">
+<h2 id="manifesto-question">WHAT IF THE FUTURE DIDN’T HARDEN US?</h2>
+<p>Soft Tech Futurism is a rejection of Cold Futurism — the era that equated intelligence with detachment, progress with sterility, and strength with aggression. It asserts that advancement does not require emotional suppression or rigid optimization.</p>
+<p>Softness is not aesthetic fragility. Softness is technology: a design principle in which systems regulate rather than overwhelm, adapt rather than dominate, and protect sensitivity instead of punishing it.</p>
+<p>The internet exposed something the old world tried to exclude: neurodivergent minds, disabled bodies, outcasts, and those labeled “too much” were never anomalies — they were signals that the dominant system was incomplete.</p>
+<p>This is not a trend. It is structural correction. The binary itself was the constraint. Masculinity is not hardened in opposition to femininity; it is stabilized by it. Femininity is structural, not decorative.</p>
+</section>
+<footer class="manifesto-credit">© 2026 AVA JEIDA // POST-COLD RECOVERY</footer>
+</article>
+</main>
+<main class="inner-page" hidden="" id="artifacts-view">
+<section class="glass inner-panel"><a class="framework-link" href="#home">← Home</a><section class="artist-intro" id="artist-intro" aria-labelledby="artist-name">
+<figure class="artist-portrait"><img src="assets/ava-jeida-portrait.webp" alt="Ava Jeida wearing a colorful illustrated garment, with long black twists and purple lipstick"><figcaption>Ava Jeida · Founder of Soft Tech Futurism</figcaption></figure>
+<div class="artist-statement"><p class="artist-kicker">Meet the Artist</p><h2 id="artist-name">Ava Jeida</h2><p class="artist-role">Visionary multidisciplinary artist &amp; founder of Soft Tech Futurism</p>
+<p>Although my work is often expressed through vivid colors, playful forms and imagined worlds, its origins lie in pain, loneliness and the experience of growing up feeling like an outsider because of my disabilities and neurodivergence.</p>
+<p>The worlds I create are a response to the world I have experienced — an exploration of what existence could feel like if sensitivity were protected, differences were embraced, and kindness were foundational rather than exceptional.</p>
+<p>Through art, fashion, technology and speculative worldbuilding, I want to create a sanctuary for people from all walks of life who have experienced alienation, whether because of their skin color, upbringing, gender, disability, neurodivergence or simply the way they exist and express themselves.</p>
+<p>Life already subjects us to suffering, uncertainty and forces beyond our control. We do not need to create more suffering for one another.</p>
+<p>We all deserve love, kindness and the freedom to exist without cruelty. Soft Tech Futurism is my way of imagining a future where that becomes possible.</p>
+<p class="artist-closing">The beauty in my work does not come from the absence of pain. It comes from the refusal to let pain define what the future can become.</p><a class="artist-website" href="https://avajeida.com/" target="_blank" rel="noopener noreferrer">Visit avajeida.com <span aria-hidden="true">↗</span></a></div>
+</section>
+<section id="artifacts-section"><h1 id="original-artifacts">Artifacts</h1><p class="inner-kicker">Original expressions of Soft Tech Futurism</p>
+<div class="artifact-grid"><figure><button aria-label="View Fashion study · Ava Jeida" class="artifact-open" data-title="Fashion study · Ava Jeida" type="button"><img alt="Blue and purple patterned fashion with an iridescent skirt among palms" src="assets/image-3332d5b8e738.webp"/></button><figcaption>Fashion study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Coastal fashion study · Ava Jeida" aria-label="View Coastal fashion study · Ava Jeida"><img src="assets/coastal-fashion.webp" alt="Blue illustrated outfit on the shoreline" loading="lazy"></button><figcaption>Coastal fashion study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Heart-shaped accessory study · Ava Jeida" aria-label="View Heart-shaped accessory study · Ava Jeida"><img src="assets/heart-accessory.webp" alt="Pastel heart-shaped bag and iridescent trousers" loading="lazy"></button><figcaption>Heart-shaped accessory study · Ava Jeida</figcaption></figure>
+<figure class="digital-card"><button type="button" class="artifact-open" data-title="Digital character study · Ava Jeida" aria-label="View Digital character study · Ava Jeida"><img src="assets/blue-being-background.webp" alt="Blue extraterrestrial character in an iridescent skirt" loading="lazy"></button><figcaption>Digital character study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Character styling in nature · Ava Jeida" aria-label="View Character styling in nature · Ava Jeida"><img src="assets/blue-portrait.webp" alt="Blue wig and illustrated top among palms" loading="lazy"></button><figcaption>Character styling in nature · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Antenna styling study · Ava Jeida" aria-label="View Antenna styling study · Ava Jeida"><img src="assets/antenna-portrait.webp" alt="Pearls, silver antennae and illustrated mesh" loading="lazy"></button><figcaption>Antenna styling study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Japan visual diary · Ava Jeida" aria-label="View Japan visual diary · Ava Jeida"><img src="assets/japan-portrait.webp" alt="Lavender kimono and temple architecture" loading="lazy"></button><figcaption>Japan visual diary · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Silver and blue styling study · Ava Jeida" aria-label="View Silver and blue styling study · Ava Jeida"><img src="assets/silver-look.webp" alt="Silver top over blue illustrated clothing" loading="lazy"></button><figcaption>Silver and blue styling study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="Mint and lavender styling study · Ava Jeida" aria-label="View Mint and lavender styling study · Ava Jeida"><img src="assets/mint-look.webp" alt="Illustrated mint top and layered lace" loading="lazy"></button><figcaption>Mint and lavender styling study · Ava Jeida</figcaption></figure>
+<figure><button type="button" class="artifact-open" data-title="City visual diary · Ava Jeida" aria-label="View City visual diary · Ava Jeida"><img src="assets/city-look.webp" alt="Layered lavender and pink styling on the waterfront" loading="lazy"></button><figcaption>City visual diary · Ava Jeida</figcaption></figure></div>
+<section aria-labelledby="community-title" class="community-archive"><h2 id="community-title">Community Archive</h2><p class="inner-kicker">Selected contributions to Soft Tech Futurism.</p><div aria-live="polite" class="artifact-grid" id="community-items"></div><p class="community-note" id="community-status">Approved contributions will appear here.</p></section>
+<a class="pill" href="#submit" id="artifacts-cta">Contribute to the archive →</a></section></section>
+</main>
+<footer class="footer"><a class="wordmark" href="#home"><span aria-hidden="true" class="shell">✺</span> Soft Tech Futurism</a><nav aria-label="Social links"><a href="https://www.instagram.com/softtechfuturism/" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@softtechfuturism" rel="noopener" target="_blank">TikTok</a><a href="https://pin.it/71FOWOsDG" rel="noopener" target="_blank">Pinterest</a><a href="https://x.com/softtechfuture?s=20" rel="noopener" target="_blank">X (Twitter)</a></nav></footer>
+</div>
+<dialog class="glass modal" id="art-dialog"><button aria-label="Close image" class="close" type="button">×</button><img alt="" id="art-image"/><h2 id="art-title"></h2><p id="art-lore"></p></dialog>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 
-    <h1 class="header-main">SOFT TECH<br>FUTURISM</h1>
-    
-    <div class="author-tag">AVA JEIDA // 2026</div>
 
-    <div class="manifesto-body">
-        <div class="thesis-statement">What if the future didn’t harden us?</div>
-        
-        <p class="content-para">
-            Soft Tech Futurism is a rejection of Cold Futurism — the era that equated intelligence with detachment, progress with sterility, and strength with aggression. It asserts that advancement does not require emotional suppression or rigid optimization. 
-        </p>
-        
-        <p class="content-para">
-            Softness is not aesthetic fragility. Softness is technology: a design principle in which systems regulate rather than overwhelm, adapt rather than dominate, and protect sensitivity instead of punishing it.
-        </p>
+$$('.tile, .artifact-open').forEach(tile => tile.addEventListener('click', () => {
+ const image = tile.querySelector('img');
+ $('#art-image').src = image.src; $('#art-image').alt = image.alt;
+ $('#art-title').textContent = tile.dataset.title; $('#art-lore').textContent = tile.dataset.lore || '';
+ $('#art-dialog').showModal();
+}));
+$$('dialog').forEach(d => { d.querySelector('.close').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if(e.target === d && !((e.clientX >= d.getBoundingClientRect().left && e.clientX <= d.getBoundingClientRect().right) && (e.clientY >= d.getBoundingClientRect().top && e.clientY <= d.getBoundingClientRect().bottom))) d.close(); }); });
+// Original electronic sound design premixed with the supplied ocean recording.
+const soundButton=$('#sound');
+const soundtrack=new Audio('assets/coastal-idm.mp3'); soundtrack.loop=true; soundtrack.preload='none';soundtrack.volume=.82;
+const audioStatus=document.createElement('div');audioStatus.className='audio-status';audioStatus.hidden=true;audioStatus.setAttribute('role','status');document.body.append(audioStatus);
+function status(msg){audioStatus.textContent=msg;audioStatus.hidden=false;setTimeout(()=>{audioStatus.hidden=true},5000);}
+function soundState(){soundButton.setAttribute('aria-pressed',String(!soundtrack.paused));soundButton.setAttribute('aria-label',soundtrack.paused?'Play music':'Pause music');soundButton.querySelector('.music-label').textContent=soundtrack.paused?'Play music':'Pause music';}
+soundtrack.addEventListener('play',soundState);soundtrack.addEventListener('pause',soundState);
+soundButton.addEventListener('click',async()=>{try{if(soundtrack.paused){await soundtrack.play();}else{soundtrack.pause();}soundState();}catch(e){status('Sound could not play. Please reopen the complete website in Chrome.');soundState();}});
+// Only reviewed, explicitly published entries from archive.json are displayed.
+let communityLoaded=false;
+async function loadCommunity(){
+ if(communityLoaded)return;
+ const root=$('#community-items'),note=$('#community-status');
+ if(location.protocol==='file:'){note.textContent='Community entries load from archive.json on the published website.';return;}
+ try{
+  const response=await fetch(new URL('archive.json',location.href),{cache:'no-cache'});
+  if(!response.ok)throw Error('Archive not available');
+  const entries=await response.json(); if(!Array.isArray(entries))throw Error('Invalid archive');
+  const cards=document.createDocumentFragment();let count=0;
+  for(const entry of entries){
+   if(!entry||typeof entry.title!=='string'||typeof entry.artist!=='string')continue;
+   const card=document.createElement('article');card.className='community-card';
+   if(typeof entry.image==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(entry.image)){
+    const img=document.createElement('img');img.src=entry.image;img.alt=entry.alt||entry.title;img.loading='lazy';const opener=document.createElement('button');opener.type='button';opener.className='artifact-open';opener.setAttribute('aria-label','View '+entry.title);opener.append(img);opener.addEventListener('click',()=>{$('#art-image').src=img.src;$('#art-image').alt=img.alt;$('#art-title').textContent=entry.title;$('#art-lore').textContent='By '+entry.artist;$('#art-dialog').showModal();});card.append(opener);
+   }
+   const copy=document.createElement('div');copy.className='community-copy';
+   const title=document.createElement('h3');title.textContent=entry.title;
+   const credit=document.createElement('p');credit.className='community-credit';credit.textContent='By '+entry.artist;
+   const description=document.createElement('p');description.className='community-description';description.textContent=entry.description||'';
+   copy.append(title,credit,description);
+   if(entry.link){try{const url=new URL(entry.link);if(['http:','https:'].includes(url.protocol)){const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View artist’s work ↗';copy.append(a);}}catch{}}
+   card.append(copy);cards.append(card);count++;
+  }
+  root.replaceChildren(cards);note.hidden=count>0;communityLoaded=true;
+ }catch{note.hidden=false;note.textContent='The community archive is currently unavailable. Please check back later.';}
+}
 
-        <p class="content-para">
-            The internet exposed something the old world tried to exclude: neurodivergent minds, disabled bodies, outcasts, and those labeled “too much” were never anomalies — they were signals that the dominant system was incomplete. 
-        </p>
+// Dedicated hash-based views work locally and on static GitHub Pages.
+function route(){
+ const hash=location.hash.slice(1)||'home'; const other=['framework','artifacts','artist'].includes(hash); const isArtist=hash==='artist';
+ document.body.classList.toggle('framework-active',hash==='framework');
+ document.body.classList.toggle('artist-active',isArtist);
+ $('#home-view').hidden=other; $('#framework-view').hidden=hash!=='framework'; $('#artifacts-view').hidden=!['artifacts','artist'].includes(hash);
+ const artistIntro=$('#artist-intro'); const artifactsSection=$('#artifacts-section');
+ if(artistIntro) artistIntro.hidden=!isArtist;
+ if(artifactsSection) artifactsSection.hidden=isArtist;
+ $$('.topbar nav a').forEach(a=>{if(a.getAttribute('href')==='#'+hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ document.title=(other?(hash==='framework'?'Framework':hash==='artist'?'Artist':'Artifacts')+' · ':'')+'Soft Tech Futurism';
+ if(hash==='artifacts')loadCommunity();
+ if(hash==='artifacts'){requestAnimationFrame(()=>document.getElementById('original-artifacts').scrollIntoView({behavior:'instant'}));}else if(other||hash==='home')window.scrollTo({top:0,behavior:'instant'});else requestAnimationFrame(()=>document.getElementById(hash==='archive'?'moodboard':hash)?.scrollIntoView());
+}
+window.addEventListener('hashchange',route);route();
 
-        <p class="content-para">
-            This is not a trend. It is structural correction. The binary itself was the constraint. Masculinity is not hardened in opposition to femininity; it is stabilized by it. Femininity is structural, not decorative.
-        </p>
-    </div>
-
-    <footer>
-        © 2026 AVA JEIDA // POST-COLD RECOVERY
-    </footer>
-
-</body>
-</html>
+</script>
+</body></html>
